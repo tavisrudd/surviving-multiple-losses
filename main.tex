@@ -1,8 +1,13 @@
 \pdftrailerid{}
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,margin=29mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{tikz,float}
+\input{figures}
+\input{formal-annotations}
+\input{reader-annotations}
+\numberwithin{equation}{section}
 \usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -22,10 +27,13 @@ at fixed field size and bounded vulnerable dimension, after input
 reduction. Safe purchases may have arbitrary dimension.
 A single polynomial evaluation per certificate encodes relations
 for all permitted losses. At most $r$ column coefficients
-need to be stored individually.
+need to be stored individually. For a prescribed target of dimension
+$t$ we give two algorithms. The smaller additional factor is
+$q^{O(\min\{rt,(r-t)^2\})}$ over a field of size $q$.
 \end{abstract}
 
-\section{Choosing a resilient family}
+\section{Choosing a resilient family}\label{sec:selection}
+\ReaderFocus{thm:selection}
 
 Suppose two purchases supply the same nonzero vector. Each can
 replace the other, yet losing both leaves nothing. With several
@@ -43,7 +51,8 @@ of any set of at most $k$ selected vulnerable indices, including
 the empty set. Let $1\le b\le r$ bound the dimension of each
 vulnerable purchase.
 
-\begin{theorem}\label{thm:selection}
+\begin{theorem}[Minimum price under simultaneous failures]\label{thm:selection}\coverage{absent}
+\ReaderInteractive{joint}\ReaderCites{bentert,kundu,fomin}
 For $m,r,k\ge1$, a deterministic algorithm returns a minimum-price
 resilient selection or reports infeasibility using
 \[
@@ -95,7 +104,8 @@ list of exceptions. We use the weighted representative family
 method of Fomin, Lokshtanov, Panolan and Saurabh~\cite[Theorem~3]{fomin}
 for the separate test of ordinary spanning.
 
-\section{A small description of simultaneous replacements}
+\section{A small description of simultaneous replacements}\label{sec:replacements}
+\ReaderPartOf{thm:selection}\ReaderFocus{lem:projection}\ReaderCites{bentert,kundu}
 
 First limit the number of purchases to
 $N=(k+1)r$. We use the successive spanning sets argument
@@ -114,7 +124,9 @@ concatenation. A vector in $\ker W$ is a relation. If $F$ is
 a permitted loss, let $\pi_F$ retain just the coordinates
 belonging to $F$.
 
-\begin{lemma}\label{lem:projection}
+\begin{lemma}[Simultaneous replacement]\label{lem:projection}\coverage{complete}
+\lean{Projection.blockSum,Projection.survives,Projection.project,Projection.criterion,Resilience.resilience,Resilience.empty_loss,Resilience.full_loss,Resilience.single_loss}
+\ReaderInteractive{joint}
 The list is resilient if and only if $\pi_F$ maps $\ker W$
 onto the full coordinate space of $F$ for every permitted $F$.
 \end{lemma}
@@ -124,6 +136,19 @@ survivors precisely when its coefficient vector extends to a
 relation. All such combinations can be cancelled precisely when
 the survivors span the original sum.
 \end{proof}
+
+\ReaderFigure{The two diagonal pairs project onto both values on each axis. The joint projection misses both off-diagonal pairs.}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lossBase]
+\JointFigure
+\end{tikzpicture}
+\caption{Two equal nonzero columns over $\mathbb F_2$. The horizontal and
+vertical axes give the first and second coefficients. Dots mark attainable
+pairs and crosses mark missing pairs. Each single projection is onto,
+but the joint projection in Lemma~\ref{lem:projection} misses both
+off-diagonal pairs.}\label{fig:joint}
+\end{figure}
 
 Put $L=Nb$ and let $h$ be the least positive integer satisfying
 \begin{equation}\label{eq:roots}
@@ -137,7 +162,7 @@ By Lemma~\ref{lem:projection}, it suffices that the rows of $G$
 on each permitted $F$ be independent over $\mathbb F_q$.
 We call this the joint rank test.
 
-\begin{lemma}\label{lem:seed}
+\begin{lemma}[One evaluation for every loss]\label{lem:seed}\coverage{absent}
 Every resilient list of length at most $N$ admits such a matrix
 $G$ with $WG=0$ passing the joint rank test. Number the vulnerable
 columns consecutively from zero, in list order and then in the
@@ -178,6 +203,7 @@ one $x$ avoids all their roots. At this value the entries on
 each loss have no nonzero linear dependence over $\mathbb F_q$.
 Expanding in the fixed basis gives the required rows.
 Only vulnerable pivots may depart from the power rule.
+\uses{lem:projection}
 \end{proof}
 
 For example, take three copies of the sole basis vector in
@@ -188,7 +214,8 @@ and so is every pair. All three entries belong to the same
 extension field. It is their base-field coordinates that carry
 the simultaneous replacements.
 
-\section{Searching without storing the selected columns}
+\section{Searching without storing the selected columns}\label{sec:search}
+\ReaderPartOf{thm:selection}\ReaderFocus{thm:selection}
 
 \begin{proof}[Proof of Theorem~\ref{thm:selection}]
 For each $x\in K$ scan the purchases in input order.
@@ -284,13 +311,169 @@ test uses at most $\binom Nk$ ordinary rank computations per
 record on matrices with at most $kb$ rows and $h$ columns.
 All these bounds, including the $q^h$ scans, fit
 $2^{O(kr(\log(r+1)+b\log q))}$ per input purchase.
+\proves{thm:selection}\uses{lem:projection,lem:seed}\imports{bentertBatches,kunduBatches,fominWeights}
 \end{proof}
 
-For fixed $q$ and $b$, the failure budget enters linearly in
-the exponent. The list of vulnerable dimensions grows with
-the budget, but the number of individually stored coefficients
-is bounded by the ambient rank alone. When the field varies, the bound includes
-a factor $q^{O(krb)}$.
+\section{Protecting a prescribed subspace}\label{sec:target}
+\ReaderFocus{thm:target}\ReaderCites{cover}
+
+Four vulnerable purchases each measure the first coordinate of a
+message at price one. The first also measures the second coordinate.
+A safe measurement of the second costs nine. Allow one known erasure
+and one arbitrary block corruption among the vulnerable purchases.
+
+Recovering the first coordinate costs four. With three copies, erase
+one and let the two remaining readings be zero and one. Either value
+is possible with one corruption, even with the second coordinate fixed
+at zero. With four copies a majority survives. Recovering both
+coordinates costs thirteen, since erasing the first purchase forces
+us to buy the safe measurement as well. The cheaper selection spans
+the whole space before any loss.
+
+Let $T\subseteq V$ be the span of the requested linear measurements,
+written as columns. Each purchase reports the values of its basis
+columns on the message. Suppose at most $f$ vulnerable purchases
+are visibly erased and at most $c$ other vulnerable purchases return
+arbitrary values. Unique recovery of the requested values is equivalent
+to containment of $T$ in the surviving span for every loss of at most
+$k=f+2c$ vulnerable purchases.
+
+Indeed, two explanations of the same readings agree outside the
+erasures and the union of their two corruption sets. Containment
+therefore forces agreement on the target. Conversely, split an
+offending loss into erasures and two disjoint corruption sets of sizes
+at most $f,c,c$, respectively. There is a message annihilating every
+surviving column but nonzero on some target column. Compare it to the
+zero message. Assign one corruption set to each message. On each set
+report the other message's readings, and elsewhere outside the erasures
+report the common values. Both explanations fit. This argument works
+over any field.
+
+With no losses and single binary columns, the budget decision is
+Space Cover~\cite{cover}. Adjoin a basis of $T$ as separate terminals
+that cannot be bought. The spending budget in that problem is distinct
+from our failure budget.
+
+\begin{theorem}[Minimum price for a target]\label{thm:target}\coverage{absent}
+\ReaderCites{cover}
+Write $t=\dim T$ and $d=r-t$. Under the assumptions of
+Theorem~\ref{thm:selection}, a cheapest selection whose surviving
+span always contains $T$ can be found deterministically, or
+infeasibility reported, in
+\[
+ m\,2^{O(kr(\log(r+1)+b\log q)+\min\{rt,d^2\}\log q)}
+\]
+operations with the same accounting, given a basis of $T$.
+\end{theorem}
+
+\begin{proof}
+The empty selection suffices for $t=0$. For $t=r$ use
+Theorem~\ref{thm:selection}. In between, the batches in
+Section~\ref{sec:replacements} still give the bound $N$. An intact
+batch spans all omitted columns, so shortening preserves the entire
+surviving span for each loss among the retained purchases.
+
+\paragraph{Which relations are needed?}
+Let $H$ have the target basis as columns. A lift is a matrix $J$
+with $WJ=H$. Write $J_F$ and $G_F$ for restrictions to the rows
+belonging to a loss $F$. For a fixed lift, recovery after $F$ means
+exactly
+\[
+       \operatorname{im} J_F\subseteq \pi_F(\ker W).
+\]
+A representation on survivors differs from the lift by relations.
+Conversely, subtracting relations that match the lost rows clears
+those rows. In the four-copy example without the safe purchase a
+relation always has coefficient zero on the first purchase's second
+measurement. A lift of the first coordinate can use zero there too.
+
+Even for a proper purchased span, one evaluation as in
+Lemma~\ref{lem:seed} gives $WG=0$ and
+\[
+          \operatorname{im}G_F=\pi_F(\ker W)
+          \quad\text{for every permitted }F.
+\]
+Extend the safe pivots to a basis of the purchased span.
+Modulo the safe span the vulnerable pivots are a basis of the
+remaining image. Arbitrary coefficients on free vulnerable columns
+therefore extend to a relation, uniquely on the vulnerable pivots.
+The distinct monomials in the proof of Lemma~\ref{lem:seed} now give
+a nonzero polynomial for every form nonzero on the projected kernel.
+Avoid their roots for all maximal losses using~\eqref{eq:roots}.
+After expansion over the base field, the two spaces have identical
+annihilators. Projection gives equality for smaller losses.
+
+\paragraph{Tracking the target.}
+Use the scan in Section~\ref{sec:search} without marks. Alongside
+$WG$ accumulate $WJ$. At each exceptional vulnerable position guess
+both rows, using zero for the lift at ordinary positions. A lift on
+the same pivots exists whenever the target is contained in the
+purchased span. Allow a pivot to count as exceptional even if its
+relation row equals the default power, since its lift row may be
+nonzero. Safe purchases try all pairs of row matrices.
+Keep a cheapest prefix per state. Require $WG=0$, $WJ=H$ and
+$\operatorname{im}J_F\subseteq\operatorname{im}G_F$ for every maximal
+loss. These tests suffice for any guessed relations and the preceding
+construction proves completeness. A suffix sees the same sums and
+reconstructed vulnerable rows for all prefixes in a state. The lift
+adds at most $rt$ field entries each for the sum, the exceptions
+and the choices on one block. This costs a factor $q^{O(rt)}$.
+
+\paragraph{Tracking the missing dimensions.}
+Instead let $P$ be the quotient map to $V/T$. Guess a subspace
+$U$ of the quotient. Only buy columns in $P^{-1}(U)$, skipping
+a whole block if any column lies outside. Require $t+\dim U$
+independent marks at termination. This forces the purchased span to
+equal $P^{-1}(U)$. For a feasible selection take $U$ to be the image
+of its span under $P$.
+
+Guess at most $d$ linear forms $\lambda$ on the quotient. For each
+one store the row $\lambda PW$ as purchases arrive. Reject a nonzero
+entry on a safe purchase or support on more than $k$ purchases.
+Let $R$ be the span of these rows. Require $WG=0$. For every maximal
+loss $F$, take a basis of the left kernel of $G_F$, extend its rows
+by zeros outside $F$, and require them to lie in $R$.
+
+To see why this works, let a linear form $y$ on $V$ vanish on the
+survivors of a maximal loss. Then $yW$ is supported on the loss and
+annihilates $G$, so it belongs to $R$. Hence $y$ agrees with a form
+factoring through $P$ on the purchased span. The marks put $T$ in
+that span. Thus $y$ vanishes on $T$, proving containment by duality.
+
+Conversely, use the evaluation preserving projected kernels for a
+short optimum. Each extended test row annihilates $\ker W$, so equals
+$yW$ for some $y$. Its support forces $y$ to vanish on the survivors.
+Feasibility makes $y$ vanish on $T$, so it factors through $P$.
+Together all test rows therefore span a space of dimension at most
+$d$. Choose a basis from the test rows themselves. Each is still
+supported on at most $k$ vulnerable purchases, and the corresponding
+forms are among the guesses.
+
+\paragraph{Cost of the quotient scan.}
+The guesses of generators of $U$ and of the forms cost $q^{O(d^2)}$.
+Store each sparse row by vulnerable purchase number, with at most
+$kb$ entries. Padding its sorted support with zeros gives at most
+$\binom{N+k}{k}\le (3er)^k$ possibilities. Since $d\le r$, all
+these rows fit the original exponential bound. Safe entries vanish,
+so membership tests need only the vulnerable coordinates. Add the
+sparse rows to the state of Section~\ref{sec:search}. Equal states
+have identical suffix tests except for mark independence, for which
+the same exterior multiplication argument applies. All final tests
+use ordinary linear algebra per maximal loss. Taking the cheaper
+scan proves the bound.
+\proves{thm:target}\uses{thm:selection,lem:seed}
+\end{proof}
+
+\section{Conclusion}\label{sec:conclusion}
+\ReaderFocus{thm:target}
+
+For full spanning, a single evaluation must preserve every possible
+tuple of lost coefficients. For a target it need only preserve
+the tuples attainable by relations. The first scan records how
+to express the target. The second records what a loss can make
+unobservable. The lift scan matches the full spanning bound when
+$t\le kb$, and the quotient scan does so when $d^2\le krb$. Whether that bound holds throughout
+the intermediate range remains open.
 
 \input{disclosure}
 \input{references}

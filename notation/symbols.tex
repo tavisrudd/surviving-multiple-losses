@@ -1,0 +1,385 @@
+% Reader notation for surviving-multiple-losses. Scopes follow main.tex.
+
+% sec:selection
+\ReaderSymbol{sec:selection}{k}
+  {Failure budget}{Nonnegative integer}
+  {At most $k$ selected vulnerable purchases may fail together. Each loss removes all the columns of that purchase.}
+  {}
+  {sec:selection}
+\ReaderDetail{sec:selection}{k}{restriction}
+  {The operation bound assumes $k\ge1$. The selection must also span when no purchase fails.}
+\ReaderSymbol{sec:selection}{m}
+  {Input size in purchases}{Nonnegative integer}
+  {The input lists $m$ separately priced purchases, including both safe and vulnerable ones.}
+  {}
+  {sec:selection}
+\ReaderDetail{sec:selection}{m}{fact}
+  {Two purchases can supply the same subspace and still have different indices.}
+\ReaderSymbol{sec:selection}{r}
+  {Ambient rank}{Nonnegative integer}
+  {The space to span has dimension $r$ over $\mathbb F_q$.}
+  {}
+  {sec:selection}
+\ReaderDetail{sec:selection}{r}{fact}
+  {A basis has $r$ columns. A single purchase can supply several of them.}
+\ReaderSymbol{sec:selection}{O}
+  {Asymptotic upper bound}{Order notation}
+  {The expression inside the parentheses gives an upper bound up to a constant factor.}
+  {}
+  {sec:selection}
+\ReaderDetail{sec:selection}{O}{fact}
+  {When this notation occurs in an exponent, the constant multiplies the exponent.}
+\ReaderSymbol{sec:selection}{\log}
+  {Logarithm}{Function}
+  {A logarithm to a fixed base greater than one. Changing this base only changes a constant in the operation bound.}
+  {}
+  {sec:selection}
+\ReaderSymbol{sec:selection}{V}
+  {Ambient space}{Vector space}
+  {The selected columns must span $V=\mathbb F_q^r$ after each permitted loss.}
+  {}
+  {sec:selection}
+\ReaderAlias{sec:selection}{V}{\mathbb F_q^r}
+\ReaderSymbol{sec:selection}{q}
+  {Field size}{Prime power}
+  {The base field $\mathbb F_q$ has $q$ elements.}
+  {}
+  {sec:selection}
+\ReaderDetail{sec:selection}{q}{restriction}
+  {The algorithm counts base-field operations. Its field representation supports arithmetic in time polynomial in $\log q$.}
+\ReaderSymbol{sec:selection}{b}
+  {Vulnerable dimension bound}{Positive integer}
+  {Each vulnerable purchase supplies at most $b$ basis columns.}
+  {}
+  {sec:selection}
+\ReaderDetail{sec:selection}{b}{restriction}
+  {The bound satisfies $1\le b\le r$. Safe purchases may supply as many as $r$ columns.}
+\ReaderSymbol{sec:selection}{x}
+  {Evaluation point}{Element of $K=\mathbb F_{q^h}$}
+  {One value of $x$ determines the ordinary coefficient rows of all selected vulnerable columns in a scan.}
+  {}
+  {lem:seed}
+\ReaderDetail{sec:selection}{x}{fact}
+  {The algorithm tries all $q^h$ values. The zeroth power is one even at zero.}
+\ReaderSymbol{sec:selection}{j}
+  {Vulnerable column position}{Nonnegative integer}
+  {Number the selected vulnerable columns from zero in purchase order, using the given basis order within each purchase.}
+  {}
+  {lem:seed}
+\ReaderDetail{sec:selection}{j}{restriction}
+  {Safe columns do not advance the count. An exceptional column still has a position.}
+
+% paper-start
+\ReaderUse{paper-start}{sec:selection}{k}
+\ReaderUse{paper-start}{sec:selection}{m}
+\ReaderUse{paper-start}{sec:selection}{r}
+\ReaderUse{paper-start}{sec:selection}{O}
+\ReaderUse{paper-start}{sec:selection}{\log}
+
+% sec:replacements
+\ReaderUse{sec:replacements}{sec:selection}{k}
+\ReaderUse{sec:replacements}{sec:selection}{r}
+\ReaderUse{sec:replacements}{sec:selection}{b}
+\ReaderUse{sec:replacements}{sec:selection}{V}
+\ReaderSymbol{sec:replacements}{\mathbb F_q}
+  {Base field}{Finite field}
+  {The field of $q$ elements supplies the entries of the purchase matrices.}
+  {}
+  {sec:selection}
+\ReaderDetail{sec:replacements}{\mathbb F_q}{restriction}
+  {All rank tests use this field, including those on coordinates of extension elements.}
+\ReaderUse{sec:replacements}{sec:selection}{q}
+\ReaderUse{sec:replacements}{sec:selection}{x}
+\ReaderUse{sec:replacements}{sec:selection}{j}
+\ReaderSymbol{sec:replacements}{N}
+  {Purchase cap}{Positive integer}
+  {The search may restrict attention to at most $N=(k+1)r$ selected purchases.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{N}{fact}
+  {Each spanning batch uses at most $r$ purchases. Among $k+1$ disjoint batches at least one escapes every given loss of size at most $k$.}
+\ReaderSymbol{sec:replacements}{i}
+  {Purchase index}{Index in the selected list}
+  {The index identifies one purchase together with all its basis columns.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{i}{fact}
+  {Repeated subspaces retain separate indices.}
+\ReaderSymbol{sec:replacements}{W_i}
+  {Purchase matrix}{Matrix over $\mathbb F_q$}
+  {The basis vectors supplied by purchase $i$ are the columns of $W_i$.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{W_i}{type}
+  {It has $r$ rows and one column for each dimension purchased at index $i$.}
+\ReaderSymbol{sec:replacements}{W}
+  {Selected matrix}{Matrix over $\mathbb F_q$}
+  {Concatenate the matrices $W_i$ of the selected purchases in order.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{W}{restriction}
+  {The projection criterion assumes that $W$ already has rank $r$.}
+\ReaderSymbol{sec:replacements}{\ker}
+  {Kernel}{Linear algebra operation}
+  {The kernel $\ker W$ consists of all coefficient vectors that give a zero combination of the selected columns.}
+  {}
+  {sec:replacements}
+\ReaderSymbol{sec:replacements}{F}
+  {Permitted loss}{Set of purchase indices}
+  {A subset of at most $k$ selected vulnerable indices. The empty set is allowed.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{F}{fact}
+  {One $F$ can remove up to $kb$ columns.}
+\ReaderSymbol{sec:replacements}{\pi_F}
+  {Loss projection}{Linear map}
+  {Keep exactly the coefficient coordinates of the columns owned by purchases in $F$.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{\pi_F}{fact}
+  {Surjectivity on $\ker W$ means that every prescribed combination of the lost columns can be cancelled by surviving columns.}
+\ReaderSymbol{sec:replacements}{L}
+  {Vulnerable column cap}{Positive integer}
+  {The selected vulnerable purchases contribute at most $L=Nb$ columns in a list of length at most $N$.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{L}{fact}
+  {Their positions run from zero to at most $L-1$, so the polynomial coordinates have degree below $L$.}
+\ReaderSymbol{sec:replacements}{h}
+  {Extension degree}{Positive integer}
+  {The least positive integer with $q^h>L\binom{N}{k}q^{kb}$.}
+  {}
+  {eq:roots}
+\ReaderDetail{sec:replacements}{h}{fact}
+  {One extension element gives a row of $h$ coordinates over the base field.}
+\ReaderSymbol{sec:replacements}{K}
+  {Extension field}{Finite field}
+  {The field $K=\mathbb F_{q^h}$ has dimension $h$ over $\mathbb F_q$.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{K}{restriction}
+  {Use one fixed base-field basis throughout the conversion of coefficients into rows.}
+\ReaderAlias{sec:replacements}{K}{\mathbb F_{q^h}}
+\ReaderSymbol{sec:replacements}{G}
+  {Coefficient matrix}{Matrix over $\mathbb F_q$}
+  {Each column of $W$ receives one row of $G$ with $h$ entries. When $WG=0$, the columns of $G$ are relations.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{G}{restriction}
+  {The joint rank test asks for independence of all rows in each permitted loss together.}
+\ReaderSymbol{sec:replacements}{S}
+  {Safe span}{Subspace of $V$}
+  {The selected safe columns span $S$.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{S}{fact}
+  {A basis of $S$ supplies safe pivots. They can cancel any residual combination lying in $S$.}
+\ReaderSymbol{sec:replacements}{X}
+  {Polynomial variable}{Indeterminate}
+  {The free vulnerable coefficient at position $j$ is the monomial $X^j$.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{X}{fact}
+  {The proof uses distinct exponents before substituting the same $x$ into all coordinates.}
+\ReaderSymbol{sec:replacements}{g(X)}
+  {Polynomial relation}{Vector over $\mathbb F_q[X]$}
+  {The pivot coefficients balance the free coefficients so that $Wg(X)=0$ identically.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{g(X)}{fact}
+  {Each coordinate has degree below $L$. Evaluating at $x$ and expanding each coordinate in the fixed basis gives $G$.}
+\ReaderSymbol{sec:replacements}{\lambda}
+  {Test form}{Nonzero linear functional over $\mathbb F_q$}
+  {The form acts on the coefficient coordinates belonging to a permitted loss $F$.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{\lambda}{fact}
+  {A root of $\lambda(\pi_F g(X))$ would give a dependence among the corresponding rows. The evaluation must avoid every such root.}
+\ReaderSymbol{sec:replacements}{v}
+  {Vulnerable count}{Nonnegative integer}
+  {The selected list contains $v$ vulnerable purchases.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{v}{fact}
+  {It suffices to check losses of size $\min(k,v)$ because row independence passes to subsets.}
+\ReaderSymbol{sec:replacements}{\mathbb F_2}
+  {Binary field}{Field with two elements}
+  {The example uses $q=2$. Each element is its own additive inverse, so $(X+X^2,X,X^2)$ sums to zero.}
+  {}
+  {sec:replacements}
+\ReaderDetail{sec:replacements}{\mathbb F_2}{fact}
+  {The example tests pairs for independence over $\mathbb F_2$ after evaluation in the extension field.}
+
+% sec:search
+\ReaderUse{sec:search}{sec:selection}{k}
+\ReaderUse{sec:search}{sec:selection}{r}
+\ReaderUse{sec:search}{sec:selection}{b}
+\ReaderUse{sec:search}{sec:selection}{V}
+\ReaderSymbol{sec:search}{\mathbb F_q^h}
+  {Coefficient row space}{Vector space}
+  {Each extension element has $h$ coordinates over the base field. Each exceptional position stores one such row.}
+  {}
+  {sec:search}
+\ReaderSymbol{sec:search}{\mathbb F_q^{r\times h}}
+  {Matrix space}{Vector space}
+  {Each partial sum $D$ has $r$ rows and $h$ columns over the base field.}
+  {}
+  {sec:search}
+\ReaderDetail{sec:search}{\mathbb F_q^{r\times h}}{fact}
+  {There are $q^{rh}$ possible matrices in this space.}
+\ReaderUse{sec:search}{sec:selection}{q}
+\ReaderUse{sec:search}{sec:selection}{x}
+\ReaderUse{sec:search}{sec:selection}{O}
+\ReaderUse{sec:search}{sec:selection}{\log}
+\ReaderUse{sec:search}{sec:replacements}{N}
+\ReaderUse{sec:search}{sec:replacements}{i}
+\ReaderUse{sec:search}{sec:replacements}{W_i}
+\ReaderUse{sec:search}{sec:replacements}{L}
+\ReaderUse{sec:search}{sec:replacements}{h}
+\ReaderUse{sec:search}{sec:replacements}{K}
+\ReaderSymbol{sec:search}{G_i}
+  {Coefficient block}{Matrix over $\mathbb F_q$}
+  {The rows of $G_i$ are the coefficient rows assigned to purchase $i$, in basis order.}
+  {}
+  {sec:search}
+\ReaderDetail{sec:search}{G_i}{type}
+  {The number of rows equals the number of columns of $W_i$. Each row has $h$ entries.}
+\ReaderSymbol{sec:search}{D}
+  {Running matrix sum}{$r\times h$ matrix over $\mathbb F_q$}
+  {After each prefix, $D=\sum_i W_iG_i$ sums the contributions of the purchases selected so far.}
+  {}
+  {sec:search}
+\ReaderDetail{sec:search}{D}{fact}
+  {It starts at zero and must return to zero at termination for the columns of the coefficient matrix to be relations.}
+\ReaderSymbol{sec:search}{p}
+  {Marked column count}{Nonnegative integer}
+  {The scan has marked $p$ independent columns to witness ordinary spanning.}
+  {}
+  {sec:search}
+\ReaderDetail{sec:search}{p}{restriction}
+  {Every state has $0\le p\le r$. Success requires $p=r$. The marks may differ from the pivots of the polynomial construction.}
+\ReaderSymbol{sec:search}{\bigwedge}
+  {Exterior power}{Operation on vector spaces}
+  {The exterior product of the $p$ marked columns lies in $\bigwedge^p V$, a space of dimension $\binom{r}{p}$.}
+  {}
+  {sec:search}
+\ReaderDetail{sec:search}{\bigwedge}{fact}
+  {Multiplication by the exterior product of future marks preserves a nonzero result for at least one retained choice whenever it does so for a discarded choice.}
+\ReaderSymbol{sec:search}{e}
+  {Euler’s number}{Positive real constant}
+  {The base of the natural logarithm enters the estimate $\binom{N}{k}\le(eN/k)^k$.}
+  {}
+  {sec:search}
+\ReaderSymbol{sec:search}{\log_q}
+  {Base-field logarithm}{Function}
+  {The logarithm to base $q$ converts the bound on the number of excluded evaluations into a bound on $h$.}
+  {}
+  {sec:search}
+
+% sec:target
+\ReaderSymbol{sec:target}{T}
+  {Target subspace}{Subspace of $V$}
+  {The requested measurement columns span $T$. Every surviving span must contain this same subspace.}
+  {}
+  {sec:target}
+\ReaderSymbol{sec:target}{f}
+  {Erasure budget}{Nonnegative integer}
+  {Up to $f$ vulnerable purchases may disappear at known locations.}
+  {}
+  {sec:target}
+\ReaderSymbol{sec:target}{c}
+  {Corruption budget}{Nonnegative integer}
+  {Up to $c$ unerased vulnerable purchases may report arbitrary values at unknown locations.}
+  {}
+  {sec:target}
+\ReaderSymbol{sec:target}{t}
+  {Target dimension}{Nonnegative integer}
+  {The requested measurements have $t$ independent directions. The lift represents each of these directions using the purchased columns.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{d}
+  {Target codimension}{Nonnegative integer}
+  {The quotient $V/T$ has dimension $d=r-t$. This bounds the number of independent forms needed in the second scan.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{H}
+  {Target basis matrix}{Matrix over $\mathbb F_q$}
+  {Its $t$ columns form a basis of the prescribed subspace $T$.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{J}
+  {Target lift}{Coefficient matrix}
+  {Each column of $J$ expresses the corresponding column of $H$ in the purchased columns, so $WJ=H$.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{J_F}
+  {Lost lift rows}{Submatrix of the lift}
+  {Restrict $J$ to the rows of the failed purchases. Matching these rows with relations clears the lost coefficients.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{G_F}
+  {Lost relation rows}{Submatrix of the coefficient matrix}
+  {Restrict $G$ to the rows belonging to the loss $F$. Its column space lists the lost tuples available from the chosen relations.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{P}
+  {Quotient map}{Surjective linear map}
+  {Send a column in $V$ to its coset modulo $T$. All target columns map to zero.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{U}
+  {Guessed quotient image}{Subspace of $V/T$}
+  {The second scan guesses the image of the purchased span and uses independent marks to certify its full inverse image.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{\lambda}
+  {Quotient form}{Linear functional on $V/T$}
+  {After composition with $P$ this form vanishes on the target. Its values on the purchased columns give one stored row.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{R}
+  {Space of stored rows}{Row space over $\mathbb F_q$}
+  {The rows obtained from guessed quotient forms span $R$. Every extended left-kernel test row must lie in it.}
+  {}
+  {thm:target}
+\ReaderSymbol{sec:target}{y}
+  {Survivor annihilator}{Linear functional on $V$}
+  {This form vanishes on all surviving columns. To prove recovery we show that every such form vanishes on $T$.}
+  {}
+  {thm:target}
+\ReaderDetail{sec:target}{c}{fact}
+  {Two explanations may blame disjoint sets, so their comparison can exclude $2c$ purchases in addition to the erasures.}
+\ReaderSymbol{sec:target}{V}
+  {Ambient space}{Vector space}
+  {The target $T$ lies in $V$. Survivors need only span a subspace containing $T$, which can be smaller than $V$.}
+  {}
+  {sec:target}
+\ReaderSymbol{sec:target}{k}
+  {Failure budget}{Nonnegative integer}
+  {After any loss of at most $k$ vulnerable purchases, including no loss, the surviving span must contain $T$.}
+  {}
+  {sec:target}
+\ReaderUse{sec:target}{sec:selection}{m}
+\ReaderUse{sec:target}{sec:selection}{r}
+\ReaderUse{sec:target}{sec:selection}{O}
+\ReaderUse{sec:target}{sec:selection}{\log}
+\ReaderUse{sec:target}{sec:selection}{b}
+\ReaderUse{sec:target}{sec:selection}{q}
+\ReaderUse{sec:target}{sec:replacements}{N}
+\ReaderUse{sec:target}{sec:replacements}{W}
+\ReaderSymbol{sec:target}{G}
+  {Relation matrix}{Matrix over $\mathbb F_q$}
+  {Its columns are relations when $WG=0$. The target scan allows dependent rows on a loss. The chosen relations must supply the lost tuples required by a target lift.}
+  {}
+  {thm:target}
+\ReaderUse{sec:target}{sec:replacements}{F}
+\ReaderUse{sec:target}{sec:replacements}{\pi_F}
+\ReaderUse{sec:target}{sec:replacements}{\ker}
+\ReaderUse{sec:target}{sec:search}{e}
+\ReaderUse{sec:conclusion}{sec:target}{k}
+\ReaderUse{sec:conclusion}{sec:selection}{b}
+\ReaderUse{sec:conclusion}{sec:selection}{r}
+\ReaderUse{sec:conclusion}{sec:target}{t}
+\ReaderUse{sec:conclusion}{sec:target}{d}
+\ReaderUse{paper-start}{sec:selection}{q}
+\ReaderUse{paper-start}{sec:target}{t}

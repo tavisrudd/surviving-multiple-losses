@@ -1,0 +1,18 @@
+{
+  "context": "Two purchases supply the same nonzero vector. Either can replace the other. Lose both and nothing remains. How cheaply can we span a finite vector space when several purchases can fail together?",
+  "figure": {
+    "title": "Can both coefficients be chosen freely?",
+    "text": "Choose a pair of coefficients. Compare the relations that extend each request separately with those that extend both together. Each axis shows both possible values, yet only two of the four pairs occur. The missing pairs explain why the algorithm tests a whole group of lost columns together."
+  },
+  "results": [
+    ["thm:selection", "Find a cheapest family that survives every permitted loss, or certify that none exists."],
+    ["lem:projection", "Test whether every combination of lost columns can be replaced by survivors."],
+    ["lem:seed", "Use one evaluation to supply relations for every permitted loss."],
+    ["thm:target", "Protect just the measurements you need. In the example this lowers the price from thirteen to four."]
+  ],
+  "matters": [
+    "A purchase can supply several independent directions for one price. They all disappear in the same failure.",
+    "The [power rule](result:lem:seed) lets the search reconstruct most coefficients from their positions. The number of exceptions never exceeds the ambient dimension, even as the failure budget grows."
+  ],
+  "related": [{"paper": "surviving-block-loss", "relation": "The case of one loss when every purchase is vulnerable."}]
+}

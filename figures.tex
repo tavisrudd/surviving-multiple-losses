@@ -1,0 +1,39 @@
+% The Reader maps these print tones to the shared theme in reader.json.
+\tikzset{lossBase/.style={x=1cm,y=1cm,line cap=round,line join=round,
+  every node/.style={font=\small}},
+  lossGuide/.style={black!50,densely dashed,thin},
+  lossArrow/.style={black!80,line width=.85pt,->}}
+\newcommand{\JointFigure}{%
+  % The binary kernel of two identical nonzero columns is the diagonal.
+  % Each panel uses the first coordinate horizontally and the second vertically.
+  \foreach \offset/\heading in {0/First,4/Second,8/Joint}{
+    \begin{scope}[xshift=\offset cm]
+      \node[draw,minimum width=3.4cm,minimum height=.72cm] at (2,3.7) {\heading\ loss};
+      \draw[lossGuide] (1.1,1.25) rectangle (2.7,2.85);
+      \fill[black!80] (1.1,1.25) circle (3pt) (2.7,2.85) circle (3pt);
+      \node[left] at (1.0,1.25) {$0$};
+      \node[left] at (1.0,2.85) {$1$};
+      \ifnum\offset=0
+        \draw[lossArrow] (1.1,1.06) -- (1.1,.54);
+        \draw[lossArrow] (2.7,2.66) -- (2.7,.54);
+        \node at (1.1,.25) {$0$};
+        \node at (2.7,.25) {$1$};
+      \else
+        \node at (1.1,.82) {$0$};
+        \node at (2.7,.82) {$1$};
+      \fi
+      \ifnum\offset=4
+        \draw[lossArrow] (1.29,1.25) -- (3.34,1.25);
+        \draw[lossArrow] (2.89,2.85) -- (3.34,2.85);
+        \node at (3.6,1.25) {$0$};
+        \node at (3.6,2.85) {$1$};
+      \fi
+      \ifnum\offset=8
+        \foreach \a/\b in {1.1/2.85,2.7/1.25}{
+          \draw[black!60,line width=1.4pt]
+            (\a-.105,\b-.105) -- (\a+.105,\b+.105)
+            (\a-.105,\b+.105) -- (\a+.105,\b-.105);
+        }
+      \fi
+    \end{scope}
+  }}

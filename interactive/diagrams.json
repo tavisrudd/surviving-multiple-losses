@@ -1,0 +1,39 @@
+{
+  "joint": {
+    "figure": "fig:joint",
+    "projection": {
+      "prompt": "Choose the first and second coefficients",
+      "request": "Prescribed coefficients",
+      "witness": "Extending relation",
+      "missing": "None",
+      "rows": [[0, 0], [1, 1]],
+      "tests": [
+        {"label": "First loss", "indices": [0]},
+        {"label": "Second loss", "indices": [1]},
+        {"label": "Joint loss", "indices": [0, 1]}
+      ]
+    },
+    "states": [
+      {
+        "label": "(1, 0)", "values": [1, 0],
+        "rings": [[21.8, 29.3], [42.3, 64.9], [90.3, 64.9]],
+        "text": "The two single losses need different relations. The joint request fails because 1 + 0 is nonzero in the binary field."
+      },
+      {
+        "label": "(0, 0)", "values": [0, 0],
+        "rings": [[8, 64.9], [42.3, 64.9], [76.6, 64.9]],
+        "text": "The zero relation meets both requests at once. Joint recovery would require all four pairs to work."
+      },
+      {
+        "label": "(0, 1)", "values": [0, 1],
+        "rings": [[8, 64.9], [56, 29.3], [76.6, 29.3]],
+        "text": "The two single losses need different relations. The joint request fails because 0 + 1 is nonzero in the binary field."
+      },
+      {
+        "label": "(1, 1)", "values": [1, 1],
+        "rings": [[21.8, 29.3], [56, 29.3], [90.3, 29.3]],
+        "text": "The two equal columns cancel because 1 + 1 is zero in the binary field. Try changing just one coefficient."
+      }
+    ]
+  }
+}

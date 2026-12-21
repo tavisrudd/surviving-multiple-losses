@@ -1,0 +1,26 @@
+digraph manuscript {
+  rankdir=BT;
+  node [shape=box, style=filled];
+  "sec:target" [fillcolor="#ffffff", tooltip="absent"];
+  "sec:replacements" [fillcolor="#ffffff", tooltip="absent"];
+  "lem:projection" [fillcolor="#cdeccd", tooltip="complete"];
+  "lem:seed" [fillcolor="#ffffff", tooltip="absent"];
+  "thm:selection" [fillcolor="#ffffff", tooltip="absent"];
+  "thm:target" [fillcolor="#ffffff", tooltip="absent"];
+  "spaceCover" [shape=note, fillcolor="#eeeeee"];
+  "bentertBatches" [shape=note, fillcolor="#eeeeee"];
+  "fominWeights" [shape=note, fillcolor="#eeeeee"];
+  "kunduBatches" [shape=note, fillcolor="#eeeeee"];
+  "bentertBatches" -> "sec:replacements" [style=dotted];
+  "kunduBatches" -> "sec:replacements" [style=dotted];
+  "bentertBatches" -> "thm:selection" [style=dotted];
+  "fominWeights" -> "thm:selection" [style=dotted];
+  "kunduBatches" -> "thm:selection" [style=dotted];
+  "lem:projection" -> "lem:seed" [style=solid];
+  "lem:projection" -> "thm:selection" [style=solid];
+  "lem:seed" -> "thm:selection" [style=solid];
+  "lem:seed" -> "thm:target" [style=solid];
+  "thm:selection" -> "thm:target" [style=solid];
+  "spaceCover" -> "sec:target" [style=dotted];
+  "spaceCover" -> "thm:target" [style=dotted];
+}

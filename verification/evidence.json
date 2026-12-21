@@ -1,0 +1,5 @@
+{
+  "schema": "surviving-multiple-losses-evidence-v1",
+  "note": "The algorithm and operation bound are proved in the text. No statement relies on a computed result. The formal coverage of the projection criterion is recorded separately.",
+  "evidence": {}
+}

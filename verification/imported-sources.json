@@ -1,0 +1,105 @@
+{
+  "schema": "surviving-multiple-losses-imported-sources-v1",
+  "sources": {
+    "bentertBatches": {
+      "citation": "bentert",
+      "version": "arXiv:2506.22010v1",
+      "sha256": "c880cffe8600e42c40fbbaa9ac589f1a0036ae9be0ba72f5fc99ef48cecb0455",
+      "read_depth": "Partial. Proposition 3, proof of the upper bound.",
+      "pinpoint": "Proposition 3, proof of the upper bound",
+      "used": "The successive independent sets in the proof suggest how to bound the number of purchases. We give the argument for whole subspaces in the paper.",
+      "conventions": [
+        {
+          "aspect": "rank and size",
+          "requirement": "The upper bound on the size of a fault-tolerant basis is \\((k+1)\\operatorname{rank}(M)\\).",
+          "matched": "The ambient space has dimension \\(r\\). We use \\(N=(k+1)r\\) as a cap on the length of a selection."
+        },
+        {
+          "aspect": "failure unit",
+          "requirement": "The sets \\(X_0,\\ldots,X_k\\) are disjoint. At most \\(k\\) failed elements leave a set intact.",
+          "matched": "Each batch contains the owners of basis columns of the remaining sum. We remove every column of each owner before choosing another batch. Thus each failed purchase meets at most one batch."
+        },
+        {
+          "aspect": "span",
+          "requirement": "Every omitted element belongs to the closure of each successive independent set.",
+          "matched": "Each omitted purchase was available in every round. Its entire subspace lies in the span of each batch. If the purchases run out earlier, all have been retained."
+        }
+      ]
+    },
+    "kunduBatches": {
+      "citation": "kundu",
+      "version": "arXiv:2611.16333v1",
+      "sha256": "8c09c91b59d5a046876d3982ed5c1197f3e9e829603de5345aacc69c74af29ea",
+      "read_depth": "Partial. Lemma 1 and its proof.",
+      "pinpoint": "Lemma 1 and its proof",
+      "used": "The closure equality after each permitted loss lets a cheaper or equally priced subfamily replace a feasible family. We prove the corresponding claim for purchases with several basis columns.",
+      "conventions": [
+        {
+          "aspect": "notation",
+          "requirement": "The source writes \\(b=(k+1)r\\) for the size bound on a retained set \\(C\\subseteq B\\).",
+          "matched": "This bound is \\(N\\) here. Our \\(b\\) bounds the dimension of one vulnerable purchase."
+        },
+        {
+          "aspect": "allowed losses",
+          "requirement": "For every \\(F\\subseteq B\\) with \\(|F|\\le k\\), the survivors in \\(C\\) and in \\(B\\) have the same closure.",
+          "matched": "We require equality of spans for losses of at most \\(k\\) vulnerable indices. Disjoint batches of owners give an intact batch for each such loss, even when one index supplies several columns."
+        },
+        {
+          "aspect": "price",
+          "requirement": "Deleting elements of a feasible solution must preserve or decrease its cost.",
+          "matched": "We remove whole purchases. Each index has a nonnegative price paid once, so some optimum respects the length cap."
+        }
+      ]
+    },
+    "fominWeights": {
+      "citation": "fomin",
+      "version": "arXiv:1304.4626v4",
+      "sha256": "e062f769765620e8512b60479e5363c69bd3b2c500d0f4c7de9e8f0241efe520",
+      "read_depth": "Partial. Theorem 3 and Claim 3.1 in its proof.",
+      "pinpoint": "Theorem 3 and Claim 3.1 in its proof",
+      "used": "The weighted representative family argument keeps at most \\(\\binom{r}{p}\\) marked choices per state. The proof checks separately that the coefficient rows and all block boundaries seen by a suffix are unchanged.",
+      "conventions": [
+        {
+          "aspect": "parameters",
+          "requirement": "The source uses \\(p\\) for the size of each independent set, \\(q\\) for the extension budget and \\(k=p+q\\) for the rank.",
+          "matched": "Our \\(p\\) counts marked columns. The suffix supplies \\(r-p\\) more marks to reach rank \\(r\\). Here \\(q\\) is the field size and \\(k\\) is the failure budget."
+        },
+        {
+          "aspect": "representation",
+          "requirement": "The family consists of independent sets of equal size in a represented linear matroid.",
+          "matched": "The columns are indexed by purchase and position. Each retained set of marks is independent in \\(V\\). Its exterior coordinates are the minors of the corresponding column matrix, with the empty product equal to one."
+        },
+        {
+          "aspect": "weights",
+          "requirement": "The minimum-weight version uses nonnegative integer weights on the family. A discarded vector can use spanning vectors of no greater weight.",
+          "matched": "The weight is the price of the entire partial selection. Within a state we process choices in increasing price order. Among identical mark sets the cheapest choice suffices."
+        },
+        {
+          "aspect": "extension",
+          "requirement": "A successful extension must be disjoint from the retained set and preserve independence.",
+          "matched": "Suffix marks belong to later purchases. Wedging with them gives a nonzero product for some retained choice whenever the discarded choice extends to a basis."
+        }
+      ]
+    },
+    "spaceCover": {
+      "citation": "cover",
+      "version": "arXiv:1710.02300v1",
+      "sha256": "4374f7394bb5ae368189173336086579c5325298e6b62ff6b36c684307a57e39",
+      "read_depth": "Partial. Space Cover definition and Theorem 1.",
+      "pinpoint": "Space Cover, input and decision question",
+      "used": "The definition identifies the binary singleton case with no failures. The target algorithm does not use a regularity assumption or a running time from this source.",
+      "conventions": [
+        {
+          "aspect": "Terminals",
+          "requirement": "The purchased set excludes the designated terminal elements and must span them.",
+          "matched": "Add a separate terminal for each target basis column. Purchasable copies remain distinct even if their columns coincide."
+        },
+        {
+          "aspect": "Budget",
+          "requirement": "The parameter bounds total weight.",
+          "matched": "Compare the optimum price with the spending limit. The failure budget is zero in this comparison."
+        }
+      ]
+    }
+  }
+}

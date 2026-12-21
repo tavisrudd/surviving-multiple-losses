@@ -14,7 +14,9 @@ at fixed field size and bounded vulnerable dimension, after input
 reduction. Safe purchases may have arbitrary dimension.
 A single polynomial evaluation per certificate encodes relations
 for all permitted losses. At most $r$ column coefficients
-need to be stored individually.
+need to be stored individually. For a prescribed target of dimension
+$t$ we give two algorithms. The smaller additional factor is
+$q^{O(\min\{rt,(r-t)^2\})}$ over a field of size $q$.
 
 ## Building the paper
 
