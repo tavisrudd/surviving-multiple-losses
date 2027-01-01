@@ -5,7 +5,6 @@
       "citation": "bentert",
       "version": "arXiv:2506.22010v1",
       "sha256": "c880cffe8600e42c40fbbaa9ac589f1a0036ae9be0ba72f5fc99ef48cecb0455",
-      "read_depth": "Partial. Proposition 3, proof of the upper bound.",
       "pinpoint": "Proposition 3, proof of the upper bound",
       "used": "The successive independent sets in the proof suggest how to bound the number of purchases. We give the argument for whole subspaces in the paper.",
       "conventions": [
@@ -30,7 +29,6 @@
       "citation": "kundu",
       "version": "arXiv:2611.16333v1",
       "sha256": "8c09c91b59d5a046876d3982ed5c1197f3e9e829603de5345aacc69c74af29ea",
-      "read_depth": "Partial. Lemma 1 and its proof.",
       "pinpoint": "Lemma 1 and its proof",
       "used": "The closure equality after each permitted loss lets a cheaper or equally priced subfamily replace a feasible family. We prove the corresponding claim for purchases with several basis columns.",
       "conventions": [
@@ -55,7 +53,6 @@
       "citation": "fomin",
       "version": "arXiv:1304.4626v4",
       "sha256": "e062f769765620e8512b60479e5363c69bd3b2c500d0f4c7de9e8f0241efe520",
-      "read_depth": "Partial. Theorem 3 and Claim 3.1 in its proof.",
       "pinpoint": "Theorem 3 and Claim 3.1 in its proof",
       "used": "The weighted representative family argument keeps at most \\(\\binom{r}{p}\\) marked choices per state. The proof checks separately that the coefficient rows and all block boundaries seen by a suffix are unchanged.",
       "conventions": [
@@ -85,7 +82,6 @@
       "citation": "cover",
       "version": "arXiv:1710.02300v1",
       "sha256": "4374f7394bb5ae368189173336086579c5325298e6b62ff6b36c684307a57e39",
-      "read_depth": "Partial. Space Cover definition and Theorem 1.",
       "pinpoint": "Space Cover, input and decision question",
       "used": "The definition identifies the binary singleton case with no failures. The target algorithm does not use a regularity assumption or a running time from this source.",
       "conventions": [

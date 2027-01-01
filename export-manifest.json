@@ -1,5 +1,5 @@
 {
-  "content_sha256": "e76829325eb04da3eec253386b0ac086584355a581e0ae9d34c84e7d4739d891",
+  "content_sha256": "c407c171be6a1799f432e801fab7b3c61f6c431d60bcaec0643468caefd5b1a0",
   "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "07fcbdbd5116ffae4aa3c20856175ea4e59f73c8ad2d6575d6f04199d31986aa",
+      "sha256": "b5f96f88c9a188f42c3c4af7718d8261e615ab52986318c6e1380c4c57a8ef17",
       "source_blob": null
     },
     {
@@ -398,13 +398,13 @@
       "source_blob": "ccac8f63bba4f92fa284c1fb94c7eaab8a50c54c"
     },
     {
-      "bytes": 6352,
+      "bytes": 6084,
       "mode": "100644",
       "path": "verification/imported-sources.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "b4e180fa9276a067aea6807d0a76c807b6be24fe46bd2534ffce9ce5ace50594",
-      "source_blob": "53c5ed1827b94d8fa5c1875cf438bc7f5a3d701b"
+      "sha256": "38767bbc191dad977b3fa7e780507af5530024ecb6389ec33aa38010f943eecb",
+      "source_blob": "85f2ea210400dbab80abf616b5dbf37040b1499f"
     }
   ],
   "github": "tavisrudd/surviving-multiple-losses",
